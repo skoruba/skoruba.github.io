@@ -133,6 +133,9 @@
   /* inline code */
   .prose-article :where(:not(pre) > code) {
     @apply rounded-md border border-slate-200 bg-slate-100 px-1.5 py-0.5 font-mono text-[0.85em] font-medium text-slate-800 dark:border-slate-700/80 dark:bg-slate-800/80 dark:text-slate-200;
+    /* Long settings keys such as SeedConfiguration:ApplyConfigurationRulesSeed would push
+       the page sideways on a phone. */
+    overflow-wrap: anywhere;
   }
   .prose-article :where(:not(pre) > code)::before,
   .prose-article :where(:not(pre) > code)::after {
@@ -153,6 +156,15 @@
   /* tables */
   .prose-article table {
     @apply text-sm;
+  }
+
+  /* On wide screens code blocks and screenshots reach 6rem past each side of the text
+     column (768px -> 960px); the text keeps its line length. */
+  @media (min-width: 1100px) {
+    .prose-article pre,
+    .prose-article p:has(> img:only-child) {
+      margin-inline: -6rem;
+    }
   }
 }
 

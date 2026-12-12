@@ -1,0 +1,94 @@
+---
+// Click (or Enter/Space) on an image in the article opens it full size.
+// A native <dialog> gives Esc, focus handling and the backdrop for free.
+---
+
+<dialog id="image-zoom" class="image-zoom" aria-label="Enlarged image">
+  <img alt="" />
+</dialog>
+
+<style is:global>
+  .prose-article img[data-zoomable] {
+    cursor: zoom-in;
+  }
+
+  .image-zoom {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 1rem;
+    border: 0;
+    background: transparent;
+  }
+
+  .image-zoom[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .image-zoom::backdrop {
+    background: rgb(2 6 23 / 0.85);
+  }
+
+  .image-zoom img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 0.75rem;
+    cursor: zoom-out;
+  }
+
+  html:has(.image-zoom[open]) {
+    overflow: hidden;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .image-zoom[open],
+    .image-zoom[open]::backdrop {
+      animation: image-zoom-fade 150ms ease-out;
+    }
+  }
+
+  @keyframes image-zoom-fade {
+    from {
+      opacity: 0;
+    }
+  }
+</style>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("#image-zoom");
+  const zoomed = dialog?.querySelector("img");
+
+  if (dialog && zoomed) {
+    const open = (img: HTMLImageElement) => {
+      zoomed.src = img.currentSrc || img.src;
+      zoomed.alt = img.alt;
+      dialog.showModal();
+    };
+
+    for (const img of document.querySelectorAll<HTMLImageElement>(".prose-article img")) {
+      // An image inside a link keeps the link; the cover the article opens with is not zoomed.
+      if (img.closest("a") || img.closest(".prose-article > :first-child")) continue;
+
+      img.dataset.zoomable = "";
+      img.tabIndex = 0;
+      img.setAttribute("role", "button");
+      img.setAttribute("aria-label", `Enlarge image: ${img.alt}`);
+      img.addEventListener("click", () => open(img));
+      img.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          open(img);
+        }
+      });
+    }
+
+    // Any click closes it: the dialog covers the whole viewport.
+    dialog.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("close", () => zoomed.removeAttribute("src"));
+  }
+</script>
