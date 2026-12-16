@@ -1,0 +1,45 @@
+---
+interface Props {
+  /** Year Jan started working in open source. */
+  since: number;
+}
+
+const { since } = Astro.props;
+---
+
+<section class="py-12 sm:py-16">
+  <div class="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+    <div>
+      <p class="font-mono text-xs font-medium uppercase tracking-[0.18em] text-blue-600 dark:text-blue-400">
+        About
+      </p>
+      <h2
+        id="about"
+        class="mt-2 scroll-mt-24 text-balance text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl"
+      >
+        Identity engineer and open-source maintainer.
+      </h2>
+    </div>
+
+    <div>
+      <div class="space-y-4 text-base leading-relaxed text-slate-600 dark:text-slate-400 sm:text-lg">
+        <p>
+          I'm an identity engineer based in Prague. I work with OpenID Connect and OAuth, and
+          with what is built on top of them, such as the FAPI 2.0 security profile. Lately I
+          have been looking into MCP security, and how OAuth clients identify themselves
+          there with Client ID Metadata Documents.
+        </p>
+        <p>
+          I have been building open-source software since {since}, mostly with .NET, React
+          and TypeScript. My main project is an admin UI for IdentityServer, first for
+          IdentityServer4 and today for Duende IdentityServer and ASP.NET Core Identity. On
+          the <a
+            href="/blog/"
+            class="font-medium text-blue-700 underline decoration-blue-500/40 underline-offset-4 hover:decoration-blue-500 dark:text-blue-300"
+            >blog</a
+          > I write about what goes into it.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

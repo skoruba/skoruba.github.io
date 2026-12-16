@@ -49,11 +49,23 @@ export default {
       animation: {
         "fade-in": "fadeIn 0.6s ease-out both",
         "slide-up": "slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both",
+        "badge-swing": "badgeSwing 2.8s ease-in-out 0.5s both",
       },
       keyframes: {
         fadeIn: {
           "0%": { opacity: "0" },
           "100%": { opacity: "1" },
+        },
+        // A badge on a lanyard that was just let go: it swings and comes to rest
+        // at the angle in --badge-rest.
+        badgeSwing: {
+          "0%": { transform: "rotate(var(--badge-rest, 0deg))" },
+          "15%": { transform: "rotate(calc(var(--badge-rest, 0deg) + var(--badge-swing, 1deg) * 2.4))" },
+          "35%": { transform: "rotate(calc(var(--badge-rest, 0deg) + var(--badge-swing, 1deg) * -1.7))" },
+          "55%": { transform: "rotate(calc(var(--badge-rest, 0deg) + var(--badge-swing, 1deg) * 1))" },
+          "75%": { transform: "rotate(calc(var(--badge-rest, 0deg) + var(--badge-swing, 1deg) * -0.5))" },
+          "90%": { transform: "rotate(calc(var(--badge-rest, 0deg) + var(--badge-swing, 1deg) * 0.2))" },
+          "100%": { transform: "rotate(var(--badge-rest, 0deg))" },
         },
         slideUp: {
           "0%": { transform: "translateY(16px)", opacity: "0" },

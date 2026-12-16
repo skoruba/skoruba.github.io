@@ -9,12 +9,14 @@
     "build": "astro check && astro build",
     "preview": "astro preview",
     "thumbnail": "node scripts/thumbnail.mjs",
+    "og-image": "node scripts/og-image.mjs",
     "astro": "astro",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d dist -t --nojekyll --cname skoruba.com"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
+    "@astrojs/markdown-satteri": "^0.4.10",
     "@astrojs/mdx": "^8.0.3",
     "@astrojs/react": "^7.0.1",
     "@astrojs/rss": "^4.0.19",
@@ -41,6 +43,7 @@
   "overrides": {
     "@tailwindcss/typography": {
       "postcss-selector-parser": "^6.1.6"
-    }
+    },
+    "css-what": "^8.1.0"
   }
 }

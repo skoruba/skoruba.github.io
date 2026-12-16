@@ -2,6 +2,7 @@
 import "../styles/index.css";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import jan from "../images/jan.png";
 
 interface Props {
   title?: string;
@@ -20,15 +21,16 @@ interface Props {
 
 const SITE_TITLE = "Jan Škoruba – Identity Engineer";
 const DEFAULT_DESCRIPTION =
-  "Jan Škoruba – Identity Engineer. OpenID Connect, OAuth 2.0, FAPI 2.0, DPoP, Duende IdentityServer, ASP.NET Core Identity. Author of the Skoruba Duende IdentityServer Admin UI.";
+  "Jan Škoruba is an identity engineer from Prague working with OpenID Connect, OAuth and FAPI 2.0, and the author of the open-source Skoruba Admin UI for Duende IdentityServer.";
 
 const {
   title,
   description = DEFAULT_DESCRIPTION,
   image = "/og-image.png",
   imageAlt = "Jan Škoruba, Identity Engineer",
-  imageWidth = image === "/og-image.png" ? 1672 : undefined,
-  imageHeight = image === "/og-image.png" ? 941 : undefined,
+  // public/og-image.png is made by `npm run og-image`
+  imageWidth = image === "/og-image.png" ? 1200 : undefined,
+  imageHeight = image === "/og-image.png" ? 630 : undefined,
   type = "website",
   publishedTime,
   modifiedTime,
@@ -59,7 +61,7 @@ const person = {
   "@type": "Person",
   name: "Jan Škoruba",
   url: "https://skoruba.com/",
-  image: "https://skoruba.com/og-image.png",
+  image: new URL(jan.src, Astro.site).href,
   jobTitle: "Identity Engineer",
   address: {
     "@type": "PostalAddress",

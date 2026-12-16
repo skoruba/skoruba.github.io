@@ -1,7 +1,7 @@
 ---
 title: "Configuration Rules: Security Linting for Duende IdentityServer with Skoruba Admin UI"
 description: "Configuration Rules in the Skoruba Admin UI check your clients, scopes and resources against security best practices and your naming conventions, and tell you how to fix what they find. Since version 3.3.0 you can add rules of your own."
-date: 2026-11-22
+date: 2026-12-17
 # YouTube video ID – the part after "watch?v=". Remove the # once the video is uploaded.
 # youtube: "9x83qxoFJ00"
 # Image on the article card and in link previews.
@@ -30,23 +30,35 @@ There are 23 built-in rules. Each one checks your clients, API resources, API sc
 resources and reports an **Error**, a **Warning** or a **Recommendation**. Most rules have
 parameters you can change, such as an allowed prefix or a maximum lifetime.
 
-Five rules are on after installation: implicit grant, password grant, missing PKCE, client
-without scopes and API resource without scopes. Everything else is off until you turn it on.
+Five rules are on after installation:
+
+- **Obsolete Implicit Grant** – a client that still uses the implicit grant
+- **Obsolete Password Grant** – a client that still uses the password grant
+- **Missing PKCE** – authorization code flow without PKCE
+- **Client Must Have Scopes** – a client with no scopes
+- **API Resource Must Have Scopes** – an API resource with no scopes
+
+Everything else is off until you turn it on.
 
 The dashboard shows how many issues you have right now, split into errors, warnings and
 recommendations:
 
 ![Dashboard of the Admin UI with two configuration issues: one error and one warning](./images/dashboard-configuration-rules.png)
 
-Under **Monitoring** you'll find two pages:
+Under **Monitoring** you'll find two pages for the rules:
 
 - **Configuration Issues** – what's wrong, with a link to the resource and a note on how to fix it.
 - **Configuration Rules** – what's checked. Turn a rule on or off with one click, or edit its
   severity, parameters and messages.
 
-Try it: add the `implicit` grant type to a client and save. The dashboard shows one error, and
-_Configuration Issues_ lists the client with _"Client uses obsolete implicit grant flow"_. Remove
-the grant type, save, and the issue is gone. Issues refresh on every save.
+Try it:
+
+1. Add the `implicit` grant type to a client and save.
+2. The dashboard shows one error, and _Configuration Issues_ lists the client with _"Client uses
+   obsolete implicit grant flow"_.
+3. Remove the grant type and save. The issue is gone.
+
+Issues refresh on every save.
 
 The _Fix_ icon next to each issue tells you where to go, here for a client without PKCE:
 
@@ -61,11 +73,16 @@ I split the rules into four groups, plus a fifth for the ones you write yourself
 
 ## 1. Protocol security
 
-Some things that were normal a few years ago aren't recommended anymore: the implicit grant, the
-password grant, authorization code without PKCE and redirect URIs without HTTPS. There's a rule
-for each. The first three are on by default, the obsolete grants as an Error and missing PKCE as a
-Warning. The HTTPS rule is off, and it allows `http://localhost` unless you turn off _Allow
-Localhost_.
+Some things that were normal a few years ago aren't recommended anymore. There's a rule for each:
+
+| Rule                                | What it reports                         | Default     |
+| ----------------------------------- | --------------------------------------- | ----------- |
+| Obsolete Implicit Grant             | A client with the `implicit` grant type | On, Error   |
+| Obsolete Password Grant             | A client with the `password` grant type | On, Error   |
+| Missing PKCE                        | Authorization code flow without PKCE    | On, Warning |
+| Client Redirect URIs Must Use HTTPS | A redirect URI that isn't HTTPS         | Off, Error  |
+
+The HTTPS rule allows `http://localhost` unless you turn off _Allow Localhost_.
 
 Planning to use the FAPI 2.0 security profile? Two more rules check the signing algorithms of
 clients and API resources against an allow-list (`PS256` and `ES256` by default). Turn them on and
@@ -85,8 +102,9 @@ are off by default and report a Warning.
 
 The secret rule is my favorite. A secret that expires in ten days is invisible until the
 application stops working. With this rule on, you get a warning while there's still time to
-rotate it. If 30 days isn't right for your team, open the rule and change _Warning Days_. The same
-form changes the severity, the message and the fix description of every rule:
+rotate it. A secret that has already expired is reported as an Error. If 30 days isn't right for
+your team, open the rule and change _Warning Days_. The same form changes the severity, the message
+and the fix description of every rule:
 
 ![Edit Rule form of Secret Is Expired In Days with the severity, message template, fix description and Warning Days](./images/configuration-rule-settings.png)
 
@@ -104,11 +122,15 @@ These rules find configuration that leads nowhere:
 _Client Scope Must Exist_ catches a common trap. Clients store their allowed scopes as plain
 names, so when you delete an API scope, the clients keep the name and fail when they ask for it.
 
-Version 3.3.0 adds **Used By** to API scopes and identity resources. The list of scopes shows how
-many clients use each one, and a click opens the clients that allow the scope and, for an API
-scope, the API resources that include it. The detail has the same view in a tab. Check it before
-you delete anything. If you delete the scope anyway, the rule reports every client that still
-asks for it.
+Version 3.3.0 adds **Used By** to API scopes and identity resources:
+
+- The list of scopes shows how many clients use each one.
+- A click opens the clients that allow the scope and, for an API scope, the API resources that
+  include it.
+- The detail has the same view in a tab.
+
+Check it before you delete anything. If you delete the scope anyway, the rule reports every client
+that still asks for it.
 
 ![Used By dialog of an API scope with the clients and API resources that use it](./images/scopes-used-detail.png)
 
@@ -124,9 +146,14 @@ start with the team name, nothing is called "test" or "temp". Nine rules cover t
 They're all off by default, because the convention is yours, not mine. Default parameters like the
 `client_` prefix or the forbidden `test`, `temp` and `debug` are just a starting point.
 
-To set one up, search the rule list for "start with", open _API Scope Name Must Start With_, set
-the prefix to `skoruba_` and turn it on. You'll see every API scope that breaks the convention. The
-search and filters are new in 3.3.0, and the search also matches rule keys and parameter values.
+To set one up:
+
+1. Search the rule list for "start with".
+2. Open _API Scope Name Must Start With_ and set the prefix to `skoruba_`.
+3. Turn the rule on.
+
+You'll see every API scope that breaks the convention. The search and filters are new in 3.3.0, and
+the search also matches rule keys and parameter values.
 
 ![Configuration Rules filtered to enabled rules, including naming conventions with the skoruba_ prefix](./images/configuration-rules.png)
 
@@ -147,19 +174,30 @@ public class ClientMustNotUseSharedSecretRule : ConfigurationRuleBase<NoConfigur
     public override ConfigurationResourceType ResourceType => ConfigurationResourceType.Client;
     public override string DisplayName => "Client Must Not Use Shared Secret";
     public override string Description => "Detects clients that authenticate with a shared secret.";
-    public override string DefaultMessageTemplate => "Client '{clientName}' authenticates with a shared secret";
-    public override string DefaultFixDescription => "Replace the shared secret with a JSON Web Key (private_key_jwt).";
+    public override string DefaultMessageTemplate =>
+        "Client '{clientName}' authenticates with a shared secret";
+    public override string DefaultFixDescription =>
+        "Replace the shared secret with a JSON Web Key (private_key_jwt).";
 
-    protected override IEnumerable<ConfigurationIssueView> Validate(ValidationContext context, NoConfiguration _)
+    protected override IEnumerable<ConfigurationIssueView> Validate(
+        ValidationContext context, NoConfiguration _)
     {
-        foreach (var client in context.Clients.Where(c => c.ClientSecrets.Any(s => s.Type is null or "SharedSecret")))
-            yield return Issue(client, new() { ["clientName"] = GetDisplayName(client.ClientName, client.ClientId) });
+        var withSharedSecret = context.Clients
+            .Where(c => c.ClientSecrets.Any(s => s.Type is null or "SharedSecret"));
+
+        foreach (var client in withSharedSecret)
+            yield return Issue(client, new()
+            {
+                ["clientName"] = GetDisplayName(client.ClientName, client.ClientId)
+            });
     }
 }
 ```
 
 The rule has no parameters, so it uses `NoConfiguration`. If you need some, add `Parameters` and a
-configuration class; the README shows how.
+configuration class; the
+[README](https://github.com/skoruba/Duende.IdentityServer.Admin#-custom-configuration-rules) shows
+how.
 
 Register it in `Startup` of the Admin API:
 
@@ -182,10 +220,11 @@ default settings. From there it behaves like any other rule. Good to know:
 - **Rules don't query the database.** Everything they need is in the preloaded
   `ValidationContext`, and they run every time the issues are loaded.
 
-The [README](https://github.com/skoruba/Duende.IdentityServer.Admin#-custom-configuration-rules)
-has the full details.
-
 ## Where to start
+
+1. Keep the five default rules.
+2. Turn on _Secret Is Expired In Days_.
+3. Add your team's naming conventions.
 
 > **Upgrading from 3.2?** Version 3.3 adds migrations for the configuration rules, and the Admin
 > API applies them on startup with `DatabaseMigrationsConfiguration:ApplyDatabaseMigrations`. A
@@ -193,10 +232,8 @@ has the full details.
 > [changelog](https://github.com/skoruba/Duende.IdentityServer.Admin/blob/main/CHANGELOG.md) says
 > how.
 
-1. Keep the five default rules.
-2. Turn on _Secret Is Expired In Days_.
-3. Add your team's naming conventions.
+Links:
 
-- [Skoruba Duende IdentityServer Admin UI on GitHub](https://github.com/skoruba/Duende.IdentityServer.Admin)
+- [Skoruba Admin UI for Duende IdentityServer on GitHub](https://github.com/skoruba/Duende.IdentityServer.Admin)
 - [Custom Configuration Rules in the README](https://github.com/skoruba/Duende.IdentityServer.Admin#-custom-configuration-rules)
 - [Changelog](https://github.com/skoruba/Duende.IdentityServer.Admin/blob/main/CHANGELOG.md)

@@ -1,0 +1,78 @@
+---
+/**
+ * Link preview image of the site (1200×630), in the look of the homepage hero.
+ * Rendered at /thumbnail/og/ (dev only) and saved to public/og-image.png:
+ *
+ *   npm run dev
+ *   open http://localhost:4321/thumbnail/og/
+ *   npm run og-image
+ */
+import "../../styles/index.css";
+import logo from "../../images/logo.svg";
+import TokenCard from "../TokenCard";
+import { OPEN_SOURCE_SINCE } from "../../lib/site";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="viewport" content="width=1200" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=block"
+      rel="stylesheet"
+    />
+    <title>Link preview image</title>
+    <style is:global>
+      body.og-page {
+        margin: 0;
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        background: #0f172a;
+      }
+      .og-bg {
+        background-image:
+          radial-gradient(44rem 28rem at 80% 45%, rgba(0, 174, 239, 0.22), transparent 70%),
+          radial-gradient(36rem 22rem at 0% 100%, rgba(0, 174, 239, 0.12), transparent 70%),
+          radial-gradient(1.5px 1.5px at 1.5px 1.5px, rgba(15, 23, 42, 0.1) 1.5px, transparent 0);
+        background-size: 100% 100%, 100% 100%, 28px 28px;
+      }
+      /* A still picture: the badge hangs at rest, nothing fades in. */
+      #og * {
+        animation: none !important;
+      }
+    </style>
+  </head>
+  <body class="og-page">
+    <div id="og" class="og-bg relative h-[630px] w-[1200px] overflow-hidden bg-slate-50 text-slate-900">
+      <img src={logo.src} alt="Skoruba" class="absolute left-16 top-12 h-10 w-auto" />
+
+      <div class="absolute inset-y-0 left-16 flex w-[660px] flex-col justify-center pt-8">
+        <p class="text-[68px] font-extrabold leading-[1.05] tracking-tight">
+          Open-source tools for <span class="text-blue-500">OpenID Connect and OAuth</span>.
+        </p>
+        <p class="mt-7 text-[30px] font-semibold tracking-tight text-slate-700">
+          Jan Škoruba <span class="font-normal text-slate-400">·</span> Identity Engineer
+        </p>
+      </div>
+
+      <p class="absolute bottom-12 left-16 font-mono text-[22px] text-slate-500">skoruba.com</p>
+
+      {/* The straps run past the top edge, so the badge hangs from the top of the picture. */}
+      <div class="absolute right-[92px] top-8 w-[21rem]">
+        <TokenCard since={OPEN_SOURCE_SINCE} />
+      </div>
+    </div>
+
+    <script is:inline>
+      document.fonts.ready.then(() => {
+        document.documentElement.dataset.ready = "1";
+      });
+    </script>
+  </body>
+</html>

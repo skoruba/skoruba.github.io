@@ -7,18 +7,31 @@ interface Props {
   post: Post;
   /** Show the video thumbnail / cover image at the top of the card. */
   media?: boolean;
+  /** From md up: image on the left, larger text on the right. For a single post in a full-width row. */
+  wide?: boolean;
 }
 
-const { post, media = true } = Astro.props;
+const { post, media = true, wide = false } = Astro.props;
 const { title, description, date, tags, youtube, cover, draft } = post.data;
 const thumb = media && !cover && youtube ? await youtubeThumbnail(youtube) : undefined;
 const minutes = readingTime(post.body);
 ---
 
-<a href={postUrl(post)} class="card card-hover spotlight group flex h-full flex-col overflow-hidden">
+<a
+  href={postUrl(post)}
+  class:list={[
+    "card card-hover spotlight group flex h-full flex-col overflow-hidden",
+    wide && "md:flex-row md:items-center md:gap-2 md:p-4",
+  ]}
+>
   {
     media && (cover || thumb) && (
-      <div class="relative aspect-video overflow-hidden border-b border-slate-200/80 bg-slate-900 dark:border-slate-800">
+      <div
+        class:list={[
+          "relative aspect-video overflow-hidden border-b border-slate-200/80 bg-slate-900 dark:border-slate-800",
+          wide && "md:w-[52%] md:shrink-0 md:rounded-xl md:border",
+        ]}
+      >
         {cover ? (
           <Image
             src={cover}
@@ -71,10 +84,20 @@ const minutes = readingTime(post.body);
       }
     </div>
 
-    <h3 class="mt-2 text-lg font-bold leading-snug text-slate-900 transition-colors group-hover:text-blue-600 dark:text-white dark:group-hover:text-blue-300">
+    <h3
+      class:list={[
+        "mt-2 text-lg font-bold leading-snug text-slate-900 transition-colors group-hover:text-blue-600 dark:text-white dark:group-hover:text-blue-300",
+        wide && "md:text-2xl md:font-extrabold md:tracking-tight",
+      ]}
+    >
       {title}
     </h3>
-    <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+    <p
+      class:list={[
+        "mt-2 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400",
+        wide && "md:mt-3 md:flex-none md:text-base",
+      ]}
+    >
       {description}
     </p>
 

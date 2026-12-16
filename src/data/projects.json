@@ -1,21 +1,30 @@
 [
   {
     "name": "Duende.IdentityServer.Admin",
-    "title": "Duende IdentityServer Admin UI",
+    "title": "Admin UI for Duende IdentityServer",
     "href": "https://github.com/skoruba/Duende.IdentityServer.Admin",
-    "description": "React and TypeScript administration UI with a .NET API for Duende IdentityServer and ASP.NET Core Identity. Manage clients, resources, users, roles, claims and persisted grants.",
+    "description": "Administration UI for Duende IdentityServer and ASP.NET Core Identity, built with React, TypeScript and a .NET API.",
+    "highlights": [
+      "Clients, resources, users, roles and persisted grants in one place",
+      "Configuration rules that lint your setup for security issues",
+      "Dashboard, audit log and error logs for monitoring",
+      "Passkeys and an optional FAPI 2.0 profile"
+    ],
     "stack": "React · TypeScript · .NET 10",
-    "stars": 731,
+    "stars": 729,
+    "forks": 255,
+    "release": { "version": "3.3.2", "date": "2026-12-16" },
     "featured": true
   },
   {
     "name": "IdentityServer4.Admin",
-    "title": "IdentityServer4 Admin UI",
+    "title": "Admin UI for IdentityServer4",
     "href": "https://github.com/skoruba/IdentityServer4.Admin",
-    "description": "The original admin UI for IdentityServer4. Archived after IdentityServer4 reached end of life; superseded by the Duende version.",
+    "description": "Where it started: the original admin UI for IdentityServer4. Archived after IdentityServer4 reached end of life and succeeded by the Duende version.",
     "stack": "ASP.NET Core · EF Core",
     "status": "archived",
-    "stars": 3570
+    "stars": 3570,
+    "forks": 1137
   },
   {
     "name": "AuditLogging",
@@ -23,15 +32,17 @@
     "href": "https://github.com/skoruba/AuditLogging",
     "description": "Small audit logging library for .NET with an Entity Framework Core sink. Used by the admin UI to record configuration changes.",
     "stack": ".NET · EF Core",
-    "stars": 121
+    "stars": 121,
+    "forks": 47
   },
   {
     "name": "react-oidc-client-js",
     "title": "React OIDC client template",
     "href": "https://github.com/skoruba/react-oidc-client-js",
-    "description": "Reference OpenID Connect client in React and TypeScript using oidc-client-js. Authorization Code flow with PKCE.",
+    "description": "Sample OpenID Connect client in React and TypeScript using oidc-client-js. Authorization Code flow with PKCE.",
     "stack": "React · TypeScript",
     "status": "archived",
-    "stars": 174
+    "stars": 174,
+    "forks": 70
   }
 ]
