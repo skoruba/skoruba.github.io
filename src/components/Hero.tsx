@@ -1,62 +1,47 @@
-import { ArrowRight, Github, MapPin } from "lucide-react";
-import jan from "../images/jan.png";
+import { ArrowRight, Github, Star } from "lucide-react";
 import TokenCard from "./TokenCard";
 
-const tags = ["OpenID Connect", "OAuth 2.1", "FAPI 2.0", "DPoP", "PAR"];
+interface Props {
+  stats: {
+    /** Stars of all listed projects together. */
+    stars: number;
+    since: number;
+  };
+}
 
-const Hero = () => {
+/** 4594 -> "4.6k" */
+const compact = (n: number) =>
+  n >= 1000 ? `${(n / 1000).toFixed(1).replace(/\.0$/, "")}k` : String(n);
+
+const Hero = ({ stats }: Props) => {
   return (
-    <section className="relative pb-6 pt-12 sm:pt-16 lg:pt-20">
-      <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
+    <section className="relative pt-12 sm:pt-16 lg:pt-24">
+      <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
         <div className="text-center lg:text-left">
-          <div className="animate-fade-in">
-            <div className="relative inline-block">
-              <div className="absolute -inset-1 rounded-full bg-gradient-to-br from-blue-400 via-blue-500 to-blue-300 opacity-70 blur-sm" />
-              <img
-                src={jan.src}
-                alt="Jan Škoruba"
-                width={112}
-                height={112}
-                className="relative h-24 w-24 rounded-full border-4 border-white object-cover shadow-xl dark:border-slate-900 sm:h-28 sm:w-28"
-              />
-            </div>
-          </div>
-
-          <div className="animate-slide-up" style={{ animationDelay: "0.05s" }}>
-            <h1 className="mt-5 text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-[3.4rem] lg:leading-[1.05]">
-              <span className="text-gradient">Jan Škoruba</span>
-            </h1>
-            <p className="mt-3 text-xl font-semibold text-slate-900 dark:text-white sm:text-2xl">
-              Identity Engineer
-            </p>
-            <p className="mt-1.5 inline-flex items-center gap-1.5 text-sm text-slate-500 dark:text-slate-400">
-              <MapPin className="h-4 w-4" />
-              Prague, Czech Republic
-            </p>
-          </div>
+          <p
+            className="animate-slide-up text-balance text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl lg:text-[3.5rem] lg:leading-[1.06]"
+            style={{ animationDelay: "0.05s" }}
+          >
+            Open-source tools <br className="hidden lg:block" />
+            for{" "}
+            <span className="text-blue-500">
+              <span className="whitespace-nowrap">OpenID Connect</span> and OAuth
+            </span>
+            .
+          </p>
 
           <p
             className="mx-auto mt-5 max-w-xl animate-slide-up text-base leading-relaxed text-slate-600 dark:text-slate-400 sm:text-lg lg:mx-0"
             style={{ animationDelay: "0.1s" }}
           >
-            I build open-source tooling for secure OpenID Connect and OAuth
-            deployments.
+            I work on identity and access management, and most of what I build
+            is open source. My main project is currently the Skoruba Admin UI
+            for Duende IdentityServer.
           </p>
 
-          <ul
-            className="mt-5 flex animate-slide-up flex-wrap justify-center gap-2 lg:justify-start"
-            style={{ animationDelay: "0.15s" }}
-          >
-            {tags.map((tag) => (
-              <li key={tag} className="pill">
-                {tag}
-              </li>
-            ))}
-          </ul>
-
           <div
-            className="mt-7 flex animate-slide-up flex-col justify-center gap-3 sm:flex-row lg:justify-start"
-            style={{ animationDelay: "0.2s" }}
+            className="mt-8 flex animate-slide-up flex-col justify-center gap-3 sm:flex-row lg:justify-start"
+            style={{ animationDelay: "0.15s" }}
           >
             <a href="#projects" className="btn-primary group">
               View projects
@@ -72,13 +57,28 @@ const Hero = () => {
               GitHub profile
             </a>
           </div>
+
+          <p
+            className="mt-6 flex animate-fade-in flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-slate-500 dark:text-slate-400 lg:justify-start"
+            style={{ animationDelay: "0.3s" }}
+          >
+            <span className="inline-flex items-center gap-1.5">
+              <Star className="h-4 w-4 fill-amber-400 text-amber-400" aria-hidden="true" />
+              <strong className="font-semibold text-slate-900 dark:text-white">
+                {compact(stats.stars)}
+              </strong>{" "}
+              stars on GitHub
+            </span>
+            <span aria-hidden="true">·</span>
+            <span>open source since {stats.since}</span>
+          </p>
         </div>
 
         <div
-          className="mx-auto min-w-0 w-full max-w-md animate-slide-up lg:max-w-none"
-          style={{ animationDelay: "0.25s" }}
+          className="order-first mx-auto w-full min-w-0 max-w-[21rem] animate-slide-up lg:order-none"
+          style={{ animationDelay: "0.2s" }}
         >
-          <TokenCard />
+          <TokenCard since={stats.since} />
         </div>
       </div>
     </section>

@@ -6,6 +6,7 @@ import YouTube from "../../components/YouTube.astro";
 import PostCard from "../../components/PostCard.astro";
 import AuthorBox from "../../components/AuthorBox.astro";
 import Comments from "../../components/Comments.astro";
+import ImageZoom from "../../components/ImageZoom.astro";
 import { formatDate, getPosts, postUrl, readingTime, type Post } from "../../lib/posts";
 import { youtubeThumbnail } from "../../lib/youtube";
 
@@ -139,6 +140,7 @@ const jsonLd = {
     <div class="prose-article mt-10">
       <Content components={{ YouTube }} />
     </div>
+    <ImageZoom />
 
     <AuthorBox />
     <Comments term={`blog/${post.id}`} />

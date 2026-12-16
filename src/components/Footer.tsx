@@ -1,10 +1,11 @@
-import { Github, Linkedin, Twitter } from "lucide-react";
+import { Github, Linkedin } from "lucide-react";
+import XIcon from "./XIcon";
 import Icon from "../images/icon.svg";
 
 const social = [
   { label: "GitHub", href: "https://github.com/skoruba", icon: Github },
   { label: "LinkedIn", href: "https://linkedin.com/in/skoruba", icon: Linkedin },
-  { label: "X", href: "https://x.com/skoruba", icon: Twitter },
+  { label: "X", href: "https://x.com/skoruba", icon: XIcon },
 ];
 
 const Footer = () => {

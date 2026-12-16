@@ -1,13 +1,16 @@
 ---
 /**
- * YouTube thumbnails – local dev only, never built for production.
+ * YouTube thumbnails and the link preview image – local dev only, never built for production.
  *
  *   /thumbnail/                         overview of all posts
  *   /thumbnail/<slug>/[?theme=dark]     1280×720 thumbnail of one post
+ *   /thumbnail/og/                      1200×630 link preview image of the site
  *   npm run thumbnail -- <slug> [--dark] saves it as a PNG in thumbnails/
+ *   npm run og-image                    saves the preview image to public/og-image.png
  */
 import Thumbnail from "../../components/thumbnail/Thumbnail.astro";
 import ThumbnailIndex from "../../components/thumbnail/ThumbnailIndex.astro";
+import OgImage from "../../components/thumbnail/OgImage.astro";
 import { getPosts, type Post } from "../../lib/posts";
 
 export async function getStaticPaths() {
@@ -15,6 +18,7 @@ export async function getStaticPaths() {
   const posts = await getPosts();
   return [
     { params: { slug: undefined }, props: { posts } },
+    { params: { slug: "og" }, props: { og: true, posts } },
     ...posts.map((post) => ({ params: { slug: post.id }, props: { post, posts } })),
   ];
 }
@@ -22,9 +26,11 @@ export async function getStaticPaths() {
 interface Props {
   post?: Post;
   posts: Post[];
+  /** The link preview image of the site instead of a post. */
+  og?: boolean;
 }
 
-const { post, posts } = Astro.props;
+const { post, posts, og } = Astro.props;
 ---
 
-{post ? <Thumbnail post={post} /> : <ThumbnailIndex posts={posts} />}
+{og ? <OgImage /> : post ? <Thumbnail post={post} /> : <ThumbnailIndex posts={posts} />}

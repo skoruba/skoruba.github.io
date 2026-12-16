@@ -6,6 +6,7 @@ import Icon from "../images/icon.svg";
 const nav = [
   { name: "Projects", href: "/#projects" },
   { name: "Blog", href: "/blog/" },
+  { name: "About", href: "/#about" },
   { name: "Contact", href: "/#contact" },
 ];
 
