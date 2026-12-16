@@ -14,8 +14,8 @@
 export const giscus = {
   repo: "skoruba/skoruba.github.io",
   repoId: "MDEwOlJlcG9zaXRvcnkyMTIwNjY0MTc=",
-  category: "Announcements",
-  categoryId: "DIC_kwDODKPgcc4DKgiA",
+  category: "Blog comments",
+  categoryId: "DIC_kwDODKPgcc4DNqR9",
 } as const;
 
 export const giscusEnabled = Boolean(giscus.categoryId);
