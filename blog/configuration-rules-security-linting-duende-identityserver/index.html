@@ -1,0 +1,253 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="UTF-8"><link rel="icon" href="/favicon.ico"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; script-src 'self' 'unsafe-inline' https://giscus.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://giscus.app; font-src https://fonts.gstatic.com; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://giscus.app; form-action 'self'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="robots" content="index, follow"><meta name="description" content="Configuration Rules in the Skoruba Admin UI check your clients, scopes and resources against security best practices and your naming conventions, and tell you how to fix what they find. Since version 3.3.0 you can add rules of your own."><meta name="color-scheme" content="light dark"><meta name="generator" content="Astro v7.4.12"><meta property="og:title" content="Configuration Rules: Security Linting for Duende IdentityServer with Skoruba Admin UI"><meta property="og:description" content="Configuration Rules in the Skoruba Admin UI check your clients, scopes and resources against security best practices and your naming conventions, and tell you how to fix what they find. Since version 3.3.0 you can add rules of your own."><meta property="og:type" content="article"><meta property="og:url" content="https://skoruba.com/blog/configuration-rules-security-linting-duende-identityserver/"><meta property="og:site_name" content="Jan Škoruba"><meta property="og:locale" content="en_US"><meta property="og:image" content="https://skoruba.com/_astro/configuration-rules-cover.BnYapo5z_ZEexMY.jpg"><meta property="og:image:alt" content="Configuration Rules: Security Linting for Duende IdentityServer with Skoruba Admin UI"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="675"><meta property="article:published_time" content="2026-12-17T00:00:00.000Z"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@skoruba"><meta name="twitter:title" content="Configuration Rules: Security Linting for Duende IdentityServer with Skoruba Admin UI"><meta name="twitter:description" content="Configuration Rules in the Skoruba Admin UI check your clients, scopes and resources against security best practices and your naming conventions, and tell you how to fix what they find. Since version 3.3.0 you can add rules of your own."><meta name="twitter:image" content="https://skoruba.com/_astro/configuration-rules-cover.BnYapo5z_ZEexMY.jpg"><meta name="twitter:image:alt" content="Configuration Rules: Security Linting for Duende IdentityServer with Skoruba Admin UI"><link rel="canonical" href="https://skoruba.com/blog/configuration-rules-security-linting-duende-identityserver/"><link rel="sitemap" href="/sitemap-index.xml"><link rel="alternate" type="application/rss+xml" title="Jan Škoruba – Blog" href="/rss.xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"><title>Configuration Rules: Security Linting for Duende IdentityServer with Skoruba Admin UI – Jan Škoruba</title><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Configuration Rules: Security Linting for Duende IdentityServer with Skoruba Admin UI","description":"Configuration Rules in the Skoruba Admin UI check your clients, scopes and resources against security best practices and your naming conventions, and tell you how to fix what they find. Since version 3.3.0 you can add rules of your own.","datePublished":"2026-12-17T00:00:00.000Z","dateModified":"2026-12-17T00:00:00.000Z","url":"https://skoruba.com/blog/configuration-rules-security-linting-duende-identityserver/","mainEntityOfPage":"https://skoruba.com/blog/configuration-rules-security-linting-duende-identityserver/","keywords":"Duende IdentityServer, Admin UI, Security","image":"https://skoruba.com/_astro/configuration-rules-cover.BnYapo5z_ZEexMY.jpg","author":{"@type":"Person","name":"Jan Škoruba","url":"https://skoruba.com/"}}</script><!-- Apply the saved theme before first paint to avoid a flash. --><script>
+      (function () {
+        try {
+          var t = localStorage.getItem("theme");
+          var dark =
+            t === "dark" ||
+            (!t && window.matchMedia("(prefers-color-scheme: dark)").matches);
+          if (dark) document.documentElement.classList.add("dark");
+        } catch (e) {}
+      })();
+    </script><link rel="stylesheet" href="/_astro/jan.BUUjdXzO.css"><style>.prose-article img[data-zoomable]{cursor:zoom-in}.image-zoom{background:0 0;border:0;width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;padding:1rem}.image-zoom[open]{justify-content:center;align-items:center;display:flex}.image-zoom::backdrop{background:#020617d9}.image-zoom img{-o-object-fit:contain;object-fit:contain;cursor:zoom-out;border-radius:.75rem;max-width:100%;max-height:100%}html:has(.image-zoom[open]){overflow:hidden}@media (prefers-reduced-motion:no-preference){.image-zoom[open],.image-zoom[open]::backdrop{animation:.15s ease-out image-zoom-fade}}@keyframes image-zoom-fade{0%{opacity:0}}
+</style></head> <body> <div class="page-bg flex min-h-screen flex-col page-bg-article"> <header class="sticky top-0 z-30 border-b border-slate-200/70 bg-slate-50/80 backdrop-blur-md dark:border-slate-800/70 dark:bg-slate-950/70"><div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6"><a href="/" class="flex items-center" aria-label="Jan Škoruba – home"><img src="/_astro/logo.r8P9Niqg.svg" alt="Jan Škoruba" class="hidden h-8 w-auto sm:block"/><img src="/_astro/icon.CeDJ7NBU.svg" alt="Jan Škoruba" class="h-8 w-auto sm:hidden"/></a><nav aria-label="Primary" class="flex items-center gap-1 sm:gap-2"><a href="/#projects" class="rounded-lg px-2.5 py-1.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-200/60 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white sm:px-3">Projects</a><a href="/blog/" class="rounded-lg px-2.5 py-1.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-200/60 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white sm:px-3">Blog</a><a href="/#about" class="rounded-lg px-2.5 py-1.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-200/60 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white sm:px-3">About</a><a href="/#contact" class="rounded-lg px-2.5 py-1.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-200/60 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white sm:px-3">Contact</a><span class="mx-1 hidden h-5 w-px bg-slate-200 dark:bg-slate-800 sm:block"></span><button type="button" data-theme-toggle="true" class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-200/60 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white" aria-label="Toggle theme" title="Toggle theme"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon h-[18px] w-[18px] dark:hidden"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun hidden h-[18px] w-[18px] dark:block"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></button><a href="https://github.com/skoruba" target="_blank" rel="noreferrer" class="ml-1 hidden items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-800 transition-colors hover:border-blue-400 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-blue-500 dark:hover:text-blue-300 md:inline-flex"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-github h-4 w-4"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>GitHub</a></nav></div></header> <main class="mx-auto w-full max-w-6xl flex-1 px-4 sm:px-6">  <article class="mx-auto max-w-3xl pb-8 pt-10 sm:pt-14"> <a href="/blog/" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 transition-colors hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-300"> <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="M19 12H5M12 19l-7-7 7-7"></path> </svg>
+All articles
+</a> <header class="mt-6 animate-slide-up"> <ul class="flex flex-wrap gap-2">  <li class="pill">Duende IdentityServer</li><li class="pill">Admin UI</li><li class="pill">Security</li> </ul> <h1 class="mt-5 text-3xl font-extrabold leading-tight tracking-tight text-slate-900 dark:text-white sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]"> Configuration Rules: Security Linting for Duende IdentityServer with Skoruba Admin UI </h1> <p class="mt-5 text-lg leading-relaxed text-slate-600 dark:text-slate-400 sm:text-xl"> Configuration Rules in the Skoruba Admin UI check your clients, scopes and resources against security best practices and your naming conventions, and tell you how to fix what they find. Since version 3.3.0 you can add rules of your own. </p> <div class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 border-y border-slate-200/80 py-4 text-sm text-slate-600 dark:border-slate-800 dark:text-slate-400"> <span class="font-semibold text-slate-800 dark:text-slate-200">Jan Škoruba</span> <span class="text-slate-300 dark:text-slate-600">·</span> <time datetime="2026-12-17T00:00:00.000Z">December 17, 2026</time>  <span class="text-slate-300 dark:text-slate-600">·</span> <span>7 min read</span> </div> </header>  <div class="prose-article mt-10"> <p><img alt="Configuration Rules: Security Linting for Duende IdentityServer" loading="lazy" decoding="async" width="2560" height="1440" src="/_astro/configuration-rules-cover.BnYapo5z_Z2p0TnM.webp"></p>
+<p>An IdentityServer configuration grows over time. More clients, more scopes, more secrets, and
+sooner or later something slips through: a client that still uses an old grant type, a secret that
+expires next week, a scope that was deleted while two clients still ask for it.</p>
+<p>Configuration Rules are a linter for your IdentityServer configuration. They live in the
+<a href="https://github.com/skoruba/Duende.IdentityServer.Admin" target="_blank" rel="noreferrer">Skoruba Admin UI for Duende IdentityServer</a>
+and tell you what’s wrong and how to fix it. This article covers version 3.3.2. Since 3.3.0 you can
+also write rules of your own.</p>
+<h2 id="how-it-works">How it works</h2>
+<p>There are 23 built-in rules. Each one checks your clients, API resources, API scopes or identity
+resources and reports an <strong>Error</strong>, a <strong>Warning</strong> or a <strong>Recommendation</strong>. Most rules have
+parameters you can change, such as an allowed prefix or a maximum lifetime.</p>
+<p>Five rules are on after installation:</p>
+<ul>
+<li><strong>Obsolete Implicit Grant</strong> – a client that still uses the implicit grant</li>
+<li><strong>Obsolete Password Grant</strong> – a client that still uses the password grant</li>
+<li><strong>Missing PKCE</strong> – authorization code flow without PKCE</li>
+<li><strong>Client Must Have Scopes</strong> – a client with no scopes</li>
+<li><strong>API Resource Must Have Scopes</strong> – an API resource with no scopes</li>
+</ul>
+<p>Everything else is off until you turn it on.</p>
+<p>The dashboard shows how many issues you have right now, split into errors, warnings and
+recommendations:</p>
+<p><img alt="Dashboard of the Admin UI with two configuration issues: one error and one warning" loading="lazy" decoding="async" width="2810" height="1656" src="/_astro/dashboard-configuration-rules.CY9iKgTA_AsoxA.webp"></p>
+<p>Under <strong>Monitoring</strong> you’ll find two pages for the rules:</p>
+<ul>
+<li><strong>Configuration Issues</strong> – what’s wrong, with a link to the resource and a note on how to fix it.</li>
+<li><strong>Configuration Rules</strong> – what’s checked. Turn a rule on or off with one click, or edit its
+severity, parameters and messages.</li>
+</ul>
+<p>Try it:</p>
+<ol>
+<li>Add the <code>implicit</code> grant type to a client and save.</li>
+<li>The dashboard shows one error, and <em>Configuration Issues</em> lists the client with <em>“Client uses
+obsolete implicit grant flow”</em>.</li>
+<li>Remove the grant type and save. The issue is gone.</li>
+</ol>
+<p>Issues refresh on every save.</p>
+<p>The <em>Fix</em> icon next to each issue tells you where to go, here for a client without PKCE:</p>
+<p><img alt="Configuration Issues with an obsolete implicit grant error, a missing PKCE warning and the fix for PKCE" loading="lazy" decoding="async" width="2720" height="726" src="/_astro/configuration-rules-fix.DagoqAdD_Z2ex7Br.webp"></p>
+<p>You don’t have to come back to this page. The client itself shows its issues at the top, right
+where you fix them:</p>
+<p><img alt="Client detail with the missing PKCE warning above the PKCE settings" loading="lazy" decoding="async" width="2746" height="2006" src="/_astro/configuration-rules-client-fix.CiJucISn_1GCQKg.webp"></p>
+<p>I split the rules into four groups, plus a fifth for the ones you write yourself.</p>
+<h2 id="1-protocol-security">1. Protocol security</h2>
+<p>Some things that were normal a few years ago aren’t recommended anymore. There’s a rule for each:</p>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>What it reports</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Obsolete Implicit Grant</td>
+<td>A client with the <code>implicit</code> grant type</td>
+<td>On, Error</td>
+</tr>
+<tr>
+<td>Obsolete Password Grant</td>
+<td>A client with the <code>password</code> grant type</td>
+<td>On, Error</td>
+</tr>
+<tr>
+<td>Missing PKCE</td>
+<td>Authorization code flow without PKCE</td>
+<td>On, Warning</td>
+</tr>
+<tr>
+<td>Client Redirect URIs Must Use HTTPS</td>
+<td>A redirect URI that isn’t HTTPS</td>
+<td>Off, Error</td>
+</tr>
+</tbody>
+</table>
+<p>The HTTPS rule allows <code>http://localhost</code> unless you turn off <em>Allow Localhost</em>.</p>
+<p>Planning to use the FAPI 2.0 security profile? Two more rules check the signing algorithms of
+clients and API resources against an allow-list (<code>PS256</code> and <code>ES256</code> by default). Turn them on and
+fix what they report <strong>before</strong> you enable the profile in the STS. From then on, a client that
+signs with <code>RS256</code> gets rejected.</p>
+<h2 id="2-lifetimes-and-expiry">2. Lifetimes and expiry</h2>
+<p>Your configuration is fine today. These rules make sure it’s still fine next month. All three
+are off by default and report a Warning.</p>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>What it reports</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Client Access Token Lifetime Too Long</td>
+<td>An access token valid for too long</td>
+<td>3600 seconds (1 hour)</td>
+</tr>
+<tr>
+<td>Client Refresh Token Lifetime Too Long</td>
+<td>A refresh token valid for too long</td>
+<td>2592000 seconds (30 days)</td>
+</tr>
+<tr>
+<td>Secret Is Expired In Days</td>
+<td>A client secret that expired or soon will</td>
+<td>30 days ahead</td>
+</tr>
+</tbody>
+</table>
+<p>The secret rule is my favorite. A secret that expires in ten days is invisible until the
+application stops working. With this rule on, you get a warning while there’s still time to
+rotate it. A secret that has already expired is reported as an Error. If 30 days isn’t right for
+your team, open the rule and change <em>Warning Days</em>. The same form changes the severity, the message
+and the fix description of every rule:</p>
+<p><img alt="Edit Rule form of Secret Is Expired In Days with the severity, message template, fix description and Warning Days" loading="lazy" decoding="async" width="1400" height="1682" src="/_astro/configuration-rule-settings.Fj26TjR1_1wHYi7.webp"></p>
+<h2 id="3-broken-or-dead-configuration">3. Broken or dead configuration</h2>
+<p>These rules find configuration that leads nowhere:</p>
+<ul>
+<li><strong>Client Must Have Scopes</strong> and <strong>API Resource Must Have Scopes</strong> – a client or API resource
+with no scopes. Both are on by default as an Error.</li>
+<li><strong>Client Scope Must Exist</strong> – a client allows a scope that no longer exists.</li>
+<li><strong>Scope Is Unused</strong> – an API scope that no client or API resource uses.</li>
+<li><strong>Identity Resource Must Be Enabled</strong> – a required identity resource is disabled (<code>openid</code> and
+<code>profile</code> by default).</li>
+</ul>
+<p><em>Client Scope Must Exist</em> catches a common trap. Clients store their allowed scopes as plain
+names, so when you delete an API scope, the clients keep the name and fail when they ask for it.</p>
+<p>Version 3.3.0 adds <strong>Used By</strong> to API scopes and identity resources:</p>
+<ul>
+<li>The list of scopes shows how many clients use each one.</li>
+<li>A click opens the clients that allow the scope and, for an API scope, the API resources that
+include it.</li>
+<li>The detail has the same view in a tab.</li>
+</ul>
+<p>Check it before you delete anything. If you delete the scope anyway, the rule reports every client
+that still asks for it.</p>
+<p><img alt="Used By dialog of an API scope with the clients and API resources that use it" loading="lazy" decoding="async" width="1594" height="708" src="/_astro/scopes-used-detail.CMMJz2gi_Z1BI6yX.webp"></p>
+<h2 id="4-naming-conventions">4. Naming conventions</h2>
+<p>This group isn’t about security, it’s about order. Every team has its conventions: client IDs
+start with the team name, nothing is called “test” or “temp”. Nine rules cover this:</p>
+<ul>
+<li>a required <strong>prefix</strong> for client IDs, client names, API scopes, API resources and identity resources</li>
+<li><strong>forbidden strings</strong> in client IDs, client names and API scopes</li>
+<li><strong>API Scope Must Have Display Name</strong>, so every scope has a name people can read</li>
+</ul>
+<p>They’re all off by default, because the convention is yours, not mine. Default parameters like the
+<code>client_</code> prefix or the forbidden <code>test</code>, <code>temp</code> and <code>debug</code> are just a starting point.</p>
+<p>To set one up:</p>
+<ol>
+<li>Search the rule list for “start with”.</li>
+<li>Open <em>API Scope Name Must Start With</em> and set the prefix to <code>skoruba_</code>.</li>
+<li>Turn the rule on.</li>
+</ol>
+<p>You’ll see every API scope that breaks the convention. The search and filters are new in 3.3.0, and
+the search also matches rule keys and parameter values.</p>
+<p><img alt="Configuration Rules filtered to enabled rules, including naming conventions with the skoruba_ prefix" loading="lazy" decoding="async" width="2730" height="2612" src="/_astro/configuration-rules.Cs6kjZDG_2fUbaz.webp"></p>
+<blockquote>
+<p><strong>Tip:</strong> Keep naming rules as a <strong>Warning</strong> or a <strong>Recommendation</strong>, so real security problems
+don’t get lost among cosmetic ones.</p>
+</blockquote>
+<h2 id="5-your-own-rules">5. Your own rules</h2>
+<p>If your company has a rule nobody else has, you can now add it
+(<a href="https://github.com/skoruba/Duende.IdentityServer.Admin/issues/340" target="_blank" rel="noreferrer">#340</a>). Say your policy is
+“no shared secrets, clients authenticate with private_key_jwt”. None of the built-in rules checks
+that, so you write one class that derives from <code>ConfigurationRuleBase&lt;TConfiguration&gt;</code>:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="csharp"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">public</span><span style="color:#D73A49;--shiki-dark:#F97583"> class</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> ClientMustNotUseSharedSecretRule</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> : </span><span style="color:#6F42C1;--shiki-dark:#B392F0">ConfigurationRuleBase</span><span style="color:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="color:#6F42C1;--shiki-dark:#B392F0">NoConfiguration</span><span style="color:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    public</span><span style="color:#D73A49;--shiki-dark:#F97583"> override</span><span style="color:#D73A49;--shiki-dark:#F97583"> string</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Key</span><span style="color:#D73A49;--shiki-dark:#F97583"> =&gt;</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> "Skoruba.ClientMustNotUseSharedSecret"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    public</span><span style="color:#D73A49;--shiki-dark:#F97583"> override</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> ConfigurationResourceType</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> ResourceType</span><span style="color:#D73A49;--shiki-dark:#F97583"> =&gt;</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> ConfigurationResourceType.Client;</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    public</span><span style="color:#D73A49;--shiki-dark:#F97583"> override</span><span style="color:#D73A49;--shiki-dark:#F97583"> string</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> DisplayName</span><span style="color:#D73A49;--shiki-dark:#F97583"> =&gt;</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> "Client Must Not Use Shared Secret"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    public</span><span style="color:#D73A49;--shiki-dark:#F97583"> override</span><span style="color:#D73A49;--shiki-dark:#F97583"> string</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Description</span><span style="color:#D73A49;--shiki-dark:#F97583"> =&gt;</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> "Detects clients that authenticate with a shared secret."</span><span style="color:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    public</span><span style="color:#D73A49;--shiki-dark:#F97583"> override</span><span style="color:#D73A49;--shiki-dark:#F97583"> string</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> DefaultMessageTemplate</span><span style="color:#D73A49;--shiki-dark:#F97583"> =&gt;</span></span>
+<span class="line"><span style="color:#032F62;--shiki-dark:#9ECBFF">        "Client '{clientName}' authenticates with a shared secret"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    public</span><span style="color:#D73A49;--shiki-dark:#F97583"> override</span><span style="color:#D73A49;--shiki-dark:#F97583"> string</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> DefaultFixDescription</span><span style="color:#D73A49;--shiki-dark:#F97583"> =&gt;</span></span>
+<span class="line"><span style="color:#032F62;--shiki-dark:#9ECBFF">        "Replace the shared secret with a JSON Web Key (private_key_jwt)."</span><span style="color:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    protected</span><span style="color:#D73A49;--shiki-dark:#F97583"> override</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> IEnumerable</span><span style="color:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="color:#6F42C1;--shiki-dark:#B392F0">ConfigurationIssueView</span><span style="color:#24292E;--shiki-dark:#E1E4E8">&gt; </span><span style="color:#6F42C1;--shiki-dark:#B392F0">Validate</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">        ValidationContext</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> context</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#6F42C1;--shiki-dark:#B392F0">NoConfiguration</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> _</span><span style="color:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">        var</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> withSharedSecret</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> context.Clients</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">            .</span><span style="color:#6F42C1;--shiki-dark:#B392F0">Where</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#6F42C1;--shiki-dark:#B392F0">c</span><span style="color:#D73A49;--shiki-dark:#F97583"> =&gt;</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> c.ClientSecrets.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">Any</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#6F42C1;--shiki-dark:#B392F0">s</span><span style="color:#D73A49;--shiki-dark:#F97583"> =&gt;</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> s.Type </span><span style="color:#D73A49;--shiki-dark:#F97583">is</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="color:#D73A49;--shiki-dark:#F97583"> or</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> "SharedSecret"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">));</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">        foreach</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="color:#D73A49;--shiki-dark:#F97583">var</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> client</span><span style="color:#D73A49;--shiki-dark:#F97583"> in</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> withSharedSecret)</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">            yield</span><span style="color:#D73A49;--shiki-dark:#F97583"> return</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Issue</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(client, </span><span style="color:#D73A49;--shiki-dark:#F97583">new</span><span style="color:#24292E;--shiki-dark:#E1E4E8">()</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">            {</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">                [</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"clientName"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">] </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> GetDisplayName</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(client.ClientName, client.ClientId)</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">            });</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+<p>The rule has no parameters, so it uses <code>NoConfiguration</code>. If you need some, add <code>Parameters</code> and a
+configuration class; the
+<a href="https://github.com/skoruba/Duende.IdentityServer.Admin#-custom-configuration-rules" target="_blank" rel="noreferrer">README</a> shows
+how.</p>
+<p>Register it in <code>Startup</code> of the Admin API:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="csharp"><code><span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">services.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">AddConfigurationRulesFromAssemblyContaining</span><span style="color:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="color:#6F42C1;--shiki-dark:#B392F0">Startup</span><span style="color:#24292E;--shiki-dark:#E1E4E8">&gt;();</span></span></code></pre>
+<p>This registers every rule in the project, so the next rule is just another class. For a single
+rule, use <code>AddConfigurationRule&lt;TRule&gt;()</code>.</p>
+<p>Restart the Admin API and your rule shows up next to the built-in ones, switched off, with its
+default settings. From there it behaves like any other rule. Good to know:</p>
+<ul>
+<li><strong>No migration.</strong> A rule is a row in the database, not a schema change. On startup the Admin
+API adds a disabled row for every new rule and never touches existing ones
+(<code>SeedConfiguration:ApplyConfigurationRulesSeed</code>, <code>true</code> by default). If you turn the seed off,
+add the rule under <strong>Configuration Rules → Add New Rule</strong>.</li>
+<li><strong>Keys need a namespace</strong>, like <code>Skoruba.</code> above, so they never collide with rules added to the
+project later. The Admin API won’t start with a key that has no namespace or is a duplicate.</li>
+<li><strong>Rules don’t query the database.</strong> Everything they need is in the preloaded
+<code>ValidationContext</code>, and they run every time the issues are loaded.</li>
+</ul>
+<h2 id="where-to-start">Where to start</h2>
+<ol>
+<li>Keep the five default rules.</li>
+<li>Turn on <em>Secret Is Expired In Days</em>.</li>
+<li>Add your team’s naming conventions.</li>
+</ol>
+<blockquote>
+<p><strong>Upgrading from 3.2?</strong> Version 3.3 adds migrations for the configuration rules, and the Admin
+API applies them on startup with <code>DatabaseMigrationsConfiguration:ApplyDatabaseMigrations</code>. A
+project created from the template has to copy them first; the
+<a href="https://github.com/skoruba/Duende.IdentityServer.Admin/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">changelog</a> says
+how.</p>
+</blockquote>
+<p>Links:</p>
+<ul>
+<li><a href="https://github.com/skoruba/Duende.IdentityServer.Admin" target="_blank" rel="noreferrer">Skoruba Admin UI for Duende IdentityServer on GitHub</a></li>
+<li><a href="https://github.com/skoruba/Duende.IdentityServer.Admin#-custom-configuration-rules" target="_blank" rel="noreferrer">Custom Configuration Rules in the README</a></li>
+<li><a href="https://github.com/skoruba/Duende.IdentityServer.Admin/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">Changelog</a></li>
+</ul>
+ </div> <dialog id="image-zoom" class="image-zoom" aria-label="Enlarged image"> <img alt=""> </dialog><script type="module">var e=document.querySelector(`#image-zoom`),t=e?.querySelector(`img`);if(e&&t){let n=n=>{t.src=n.currentSrc||n.src,t.alt=n.alt,e.showModal()};for(let e of document.querySelectorAll(`.prose-article img`))e.closest(`a`)||e.closest(`.prose-article > :first-child`)||(e.dataset.zoomable=``,e.tabIndex=0,e.setAttribute(`role`,`button`),e.setAttribute(`aria-label`,`Enlarge image: ${e.alt}`),e.addEventListener(`click`,()=>n(e)),e.addEventListener(`keydown`,t=>{(t.key===`Enter`||t.key===` `)&&(t.preventDefault(),n(e))}));e.addEventListener(`click`,()=>e.close()),e.addEventListener(`close`,()=>t.removeAttribute(`src`))}</script> <aside class="card relative mt-16 overflow-hidden p-6 sm:p-8" aria-label="About the author"> <div class="absolute -right-24 -top-24 h-64 w-64 rounded-full bg-blue-400/15 blur-3xl"></div> <div class="relative flex flex-col gap-5 sm:flex-row sm:items-start sm:gap-6"> <div class="relative shrink-0 self-start"> <div class="absolute -inset-1 rounded-full bg-gradient-to-br from-blue-400 via-blue-500 to-blue-300 opacity-70 blur-sm"></div>  <img src="/_astro/jan.CYb6Bdzh_Z2jBN3S.webp" alt="Jan Škoruba" loading="lazy" decoding="async" width="160" height="160" class="relative h-20 w-20 rounded-full border-4 border-white object-cover shadow-lg dark:border-slate-900"> </div> <div class="min-w-0"> <p class="text-lg font-bold text-slate-900 dark:text-white">Jan Škoruba</p> <p class="text-sm font-medium text-slate-500 dark:text-slate-400">
+Identity Engineer · Prague, Czech Republic
+</p> <p class="mt-3 max-w-xl leading-relaxed text-slate-600 dark:text-slate-400">
+Jan is an open-source developer specializing in OAuth and OpenID Connect. He is the creator and maintainer of the Skoruba Admin UI for Duende IdentityServer
+        and ASP.NET Core Identity.
+</p> <ul class="mt-5 flex flex-wrap gap-2"> <li> <a href="https://skoruba.com/" rel="noreferrer" aria-label="Website" title="Website" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-700 transition-colors hover:border-blue-400 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-blue-500 dark:hover:text-blue-300"> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-globe h-[18px] w-[18px]"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg> </a> </li><li> <a href="https://github.com/skoruba" target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-700 transition-colors hover:border-blue-400 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-blue-500 dark:hover:text-blue-300"> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-github h-[18px] w-[18px]"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg> </a> </li><li> <a href="https://linkedin.com/in/skoruba" target="_blank" rel="noreferrer" aria-label="LinkedIn" title="LinkedIn" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-700 transition-colors hover:border-blue-400 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-blue-500 dark:hover:text-blue-300"> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-linkedin h-[18px] w-[18px]"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg> </a> </li><li> <a href="https://x.com/skoruba" target="_blank" rel="noreferrer" aria-label="X" title="X" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-700 transition-colors hover:border-blue-400 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-blue-500 dark:hover:text-blue-300"> <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="h-[18px] w-[18px]"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z"></path></svg> </a> </li><li> <a href="mailto:jan@skoruba.com" aria-label="Email" title="Email" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-700 transition-colors hover:border-blue-400 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-blue-500 dark:hover:text-blue-300"> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail h-[18px] w-[18px]"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg> </a> </li> </ul> </div> </div> </aside> <section class="mt-12" aria-labelledby="comments-heading"> <h2 id="comments-heading" class="flex items-center gap-3 text-xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-2xl"> <span class="h-6 w-1 rounded-full bg-gradient-to-b from-blue-400 to-blue-600"></span>
+Comments
+</h2> <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">
+Comments are stored as GitHub Discussions. Sign in with GitHub to react or reply.
+</p> <div class="giscus-mount mt-6" data-giscus="{&quot;data-repo&quot;:&quot;skoruba/skoruba.github.io&quot;,&quot;data-repo-id&quot;:&quot;MDEwOlJlcG9zaXRvcnkyMTIwNjY0MTc=&quot;,&quot;data-category&quot;:&quot;Announcements&quot;,&quot;data-category-id&quot;:&quot;DIC_kwDODKPgcc4DKgiA&quot;,&quot;data-mapping&quot;:&quot;specific&quot;,&quot;data-term&quot;:&quot;blog/configuration-rules-security-linting-duende-identityserver&quot;,&quot;data-strict&quot;:&quot;1&quot;,&quot;data-reactions-enabled&quot;:&quot;1&quot;,&quot;data-emit-metadata&quot;:&quot;0&quot;,&quot;data-input-position&quot;:&quot;bottom&quot;,&quot;data-lang&quot;:&quot;en&quot;,&quot;data-loading&quot;:&quot;lazy&quot;}"></div> </section><script type="module">var e=()=>document.documentElement.classList.contains(`dark`)?`transparent_dark`:`light`,t=document.querySelector(`.giscus-mount`);if(t){let n=JSON.parse(t.dataset.giscus??`{}`),r=document.createElement(`script`);r.src=`https://giscus.app/client.js`,r.async=!0,r.crossOrigin=`anonymous`;for(let[e,t]of Object.entries(n))r.setAttribute(e,t);r.setAttribute(`data-theme`,e()),t.classList.add(`giscus`),t.after(r),new MutationObserver(()=>{document.querySelector(`iframe.giscus-frame`)?.contentWindow?.postMessage({giscus:{setConfig:{theme:e()}}},`https://giscus.app`)}).observe(document.documentElement,{attributes:!0,attributeFilter:[`class`]})}</script> </article>  </main> <footer class="border-t border-slate-200/70 bg-white/60 dark:border-slate-800/70 dark:bg-slate-950/60"><div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-8 sm:flex-row sm:px-6"><div class="flex items-center gap-3"><img src="/_astro/icon.CeDJ7NBU.svg" alt="" class="h-6 w-auto"/><p class="text-sm text-slate-500 dark:text-slate-400">© <!-- -->2026<!-- --> Jan Škoruba · Identity Engineer</p></div><div class="flex gap-2"><a href="https://github.com/skoruba" target="_blank" rel="noreferrer" aria-label="GitHub" class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:border-blue-400 hover:text-blue-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400 dark:hover:border-blue-500 dark:hover:text-blue-300"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-github h-4 w-4"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg></a><a href="https://linkedin.com/in/skoruba" target="_blank" rel="noreferrer" aria-label="LinkedIn" class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:border-blue-400 hover:text-blue-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400 dark:hover:border-blue-500 dark:hover:text-blue-300"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-linkedin h-4 w-4"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg></a><a href="https://x.com/skoruba" target="_blank" rel="noreferrer" aria-label="X" class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:border-blue-400 hover:text-blue-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400 dark:hover:border-blue-500 dark:hover:text-blue-300"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="h-4 w-4"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z"></path></svg></a></div></div></footer> </div><script type="module">for(let e of document.querySelectorAll(`[data-theme-toggle]`)){let t=()=>`Switch to ${document.documentElement.classList.contains(`dark`)?`light`:`dark`} theme`;e.setAttribute(`aria-label`,t()),e.title=t(),e.addEventListener(`click`,()=>{let n=document.documentElement.classList.toggle(`dark`);try{localStorage.setItem(`theme`,n?`dark`:`light`)}catch{}e.setAttribute(`aria-label`,t()),e.title=t()})}document.addEventListener(`pointermove`,e=>{let t=e.target?.closest(`.spotlight`);if(!t)return;let n=t.getBoundingClientRect();t.style.setProperty(`--mx`,`${e.clientX-n.left}px`),t.style.setProperty(`--my`,`${e.clientY-n.top}px`)});</script> </body> </html>
