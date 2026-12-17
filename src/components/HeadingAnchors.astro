@@ -1,0 +1,17 @@
+---
+// Makes every section heading of the article a link to itself: a click puts
+// #section in the address bar, ready to copy and send. A "#" shows on hover.
+// Without JavaScript the headings stay plain text; their ids work either way.
+---
+
+<script>
+  const headings = document.querySelectorAll<HTMLElement>(".prose-article :is(h2, h3)[id]");
+
+  for (const heading of headings) {
+    const link = document.createElement("a");
+    link.href = `#${heading.id}`;
+    link.className = "heading-anchor";
+    link.append(...heading.childNodes);
+    heading.append(link);
+  }
+</script>

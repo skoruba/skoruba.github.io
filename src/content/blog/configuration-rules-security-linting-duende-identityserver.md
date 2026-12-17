@@ -235,3 +235,9 @@ Links:
 - [Skoruba Admin UI for Duende IdentityServer on GitHub](https://github.com/skoruba/Duende.IdentityServer.Admin)
 - [Custom Configuration Rules in the README](https://github.com/skoruba/Duende.IdentityServer.Admin#-custom-configuration-rules)
 - [Changelog](https://github.com/skoruba/Duende.IdentityServer.Admin/blob/main/CHANGELOG.md)
+
+## Special thanks
+
+A big thank you to [Michael Käsdorf](https://github.com/michaelkaesdorf), who helped me design this
+feature and gave me plenty of practical feedback along the way. Much of it was about naming
+conventions: the idea of a company reserving a prefix for its scopes came from him.
