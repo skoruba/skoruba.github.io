@@ -141,6 +141,20 @@
     @apply prose-hr:border-slate-200 dark:prose-hr:border-slate-800;
   }
 
+  /* section headings link to themselves (HeadingAnchors.astro); a "#" shows on hover */
+  .prose-article :is(h2, h3) > a.heading-anchor {
+    @apply text-inherit no-underline;
+    font-weight: inherit;
+  }
+  .prose-article :is(h2, h3) > a.heading-anchor::after {
+    content: "#";
+    @apply ml-2 font-semibold text-blue-500 opacity-0 transition-opacity;
+  }
+  .prose-article :is(h2, h3) > a.heading-anchor:hover::after,
+  .prose-article :is(h2, h3) > a.heading-anchor:focus-visible::after {
+    @apply opacity-100;
+  }
+
   /* inline code */
   .prose-article :where(:not(pre) > code) {
     @apply rounded-md border border-slate-200 bg-slate-100 px-1.5 py-0.5 font-mono text-[0.85em] font-medium text-slate-800 dark:border-slate-700/80 dark:bg-slate-800/80 dark:text-slate-200;

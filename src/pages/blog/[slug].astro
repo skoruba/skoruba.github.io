@@ -8,6 +8,7 @@ import AuthorBox from "../../components/AuthorBox.astro";
 import Comments from "../../components/Comments.astro";
 import ImageZoom from "../../components/ImageZoom.astro";
 import TableOfContents from "../../components/TableOfContents.astro";
+import HeadingAnchors from "../../components/HeadingAnchors.astro";
 import { formatDate, getPosts, postUrl, readingTime, type Post } from "../../lib/posts";
 import { youtubeThumbnail } from "../../lib/youtube";
 
@@ -144,6 +145,7 @@ const jsonLd = {
       <Content components={{ YouTube }} />
     </div>
     <ImageZoom />
+    <HeadingAnchors />
 
     <AuthorBox />
     <Comments term={`blog/${post.id}`} />
