@@ -1,0 +1,41 @@
+---
+/**
+ * "In this article": links to the sections (h2) of an article.
+ * Left out for short articles with fewer than three sections.
+ */
+interface Props {
+  /** Headings of the article, as returned by `render()`. */
+  headings: { depth: number; slug: string; text: string }[];
+}
+
+const sections = Astro.props.headings.filter((h) => h.depth === 2);
+---
+
+{
+  sections.length >= 3 && (
+    <nav
+      aria-labelledby="toc-heading"
+      class="mt-10 rounded-2xl border border-slate-200/80 bg-white/60 px-5 py-4 dark:border-slate-800 dark:bg-slate-900/40 sm:px-6 sm:py-5"
+    >
+      <p
+        id="toc-heading"
+        class="font-mono text-xs font-medium uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400"
+      >
+        In this article
+      </p>
+      {/* Columns, not a grid: the sections read down the first column, then down the second. */}
+      <ol class="mt-3 gap-x-10 text-[0.95rem] sm:columns-2">
+        {sections.map((section) => (
+          <li class="break-inside-avoid py-1">
+            <a
+              href={`#${section.slug}`}
+              class="text-slate-700 underline decoration-transparent underline-offset-4 transition-colors hover:text-blue-600 hover:decoration-blue-500/50 dark:text-slate-300 dark:hover:text-blue-300"
+            >
+              {section.text}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  )
+}

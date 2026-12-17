@@ -34,15 +34,5 @@
     "stack": ".NET · EF Core",
     "stars": 121,
     "forks": 47
-  },
-  {
-    "name": "react-oidc-client-js",
-    "title": "React OIDC client template",
-    "href": "https://github.com/skoruba/react-oidc-client-js",
-    "description": "Sample OpenID Connect client in React and TypeScript using oidc-client-js. Authorization Code flow with PKCE.",
-    "stack": "React · TypeScript",
-    "status": "archived",
-    "stars": 174,
-    "forks": 70
   }
 ]

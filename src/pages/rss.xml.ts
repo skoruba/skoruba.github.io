@@ -7,7 +7,7 @@ export async function GET(context: APIContext) {
   return rss({
     title: "Jan Škoruba – Blog",
     description:
-      "Articles and videos on Duende IdentityServer, the Skoruba Admin UI, OpenID Connect and OAuth security.",
+      "Articles on Duende IdentityServer, the Skoruba Admin UI, OpenID Connect and OAuth security.",
     site: context.site!,
     items: posts.map((post) => ({
       title: post.data.title,

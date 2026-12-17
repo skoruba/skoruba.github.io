@@ -1,5 +1,5 @@
 ---
-title: "Configuration Rules: Security Linting for Duende IdentityServer with Skoruba Admin UI"
+title: "Configuration Rules: Security Linting for Duende IdentityServer"
 description: "Configuration Rules in the Skoruba Admin UI check your clients, scopes and resources against security best practices and your naming conventions, and tell you how to fix what they find. Since version 3.3.0 you can add rules of your own."
 date: 2026-12-17
 # YouTube video ID – the part after "watch?v=". Remove the # once the video is uploaded.
@@ -12,8 +12,6 @@ thumbnail:
   badge: "Skoruba Admin UI"
   card: config
 ---
-
-![Configuration Rules: Security Linting for Duende IdentityServer](./images/configuration-rules-cover.jpg)
 
 An IdentityServer configuration grows over time. More clients, more scopes, more secrets, and
 sooner or later something slips through: a client that still uses an old grant type, a secret that
