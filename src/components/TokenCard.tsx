@@ -55,7 +55,7 @@ const Strap = ({ side }: { side: "left" | "right" }) => (
  * Decoration only. The badge seems to hang from the top of the page.
  */
 const Lanyard = () => (
-  <div aria-hidden="true" className="pointer-events-none relative z-10 -mb-[1.4rem] flex h-20 flex-col items-center justify-end">
+  <div aria-hidden="true" className="pointer-events-none relative z-10 -mb-[1.4rem] flex h-16 flex-col items-center justify-end sm:h-20">
     <Strap side="left" />
     <Strap side="right" />
     {/* Metal clip: a clamp that holds the straps, and a hook that goes through the slot. */}
@@ -74,7 +74,7 @@ const TokenCard = ({ since }: Props) => {
   // (the hero's top padding above this element) and comes to rest slightly tilted.
   // The swing is smaller on phones, where there is little room beside the badge.
   return (
-    <div className="rotate-[var(--badge-rest)] [--badge-rest:1.5deg] [--badge-swing:0.25deg] [transform-origin:50%_-3rem] motion-safe:animate-badge-swing sm:[--badge-swing:0.8deg] sm:[transform-origin:50%_-4rem] lg:[transform-origin:50%_-6rem]">
+    <div className="rotate-[var(--badge-rest)] [--badge-rest:1.5deg] [--badge-swing:0.5deg] [transform-origin:50%_-3rem] motion-safe:animate-badge-swing sm:[--badge-swing:1.1deg] sm:[transform-origin:50%_-4rem] lg:[transform-origin:50%_-6rem]">
       <Lanyard />
       <div className="card relative overflow-hidden p-0 shadow-glow">
         {/* The slot the clip goes through. */}
@@ -82,15 +82,15 @@ const TokenCard = ({ since }: Props) => {
           aria-hidden="true"
           className="mx-auto mt-3 block h-2.5 w-14 rounded-full border border-slate-200 bg-slate-100 shadow-inner dark:border-slate-700 dark:bg-slate-950"
         />
-        <div className="flex flex-col items-center px-5 pb-6 pt-6 text-center">
+        <div className="flex flex-col items-center px-5 pb-5 pt-5 text-center sm:pb-6 sm:pt-6">
           <img
             src={jan.src}
             alt=""
             width={128}
             height={128}
-            className="h-32 w-32 rounded-full object-cover shadow-md ring-4 ring-white dark:ring-slate-800"
+            className="h-24 w-24 rounded-full object-cover shadow-md ring-4 ring-white dark:ring-slate-800 sm:h-32 sm:w-32"
           />
-          <h1 className="mt-4 text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          <h1 className="mt-3 text-lg font-extrabold tracking-tight text-slate-900 dark:text-white sm:mt-4 sm:text-xl">
             Jan Škoruba
           </h1>
           <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">
@@ -98,8 +98,9 @@ const TokenCard = ({ since }: Props) => {
           </p>
         </div>
 
+        {/* On phones the badge is only photo and name; the claims would fill the whole screen. */}
         <pre
-          className={`overflow-x-auto border-t border-slate-200/80 px-4 py-3 dark:border-slate-800 ${code}`}
+          className={`hidden overflow-x-auto border-t border-slate-200/80 px-4 py-3 dark:border-slate-800 sm:block ${code}`}
         >
           <code>
             <P>{"{"}</P>
