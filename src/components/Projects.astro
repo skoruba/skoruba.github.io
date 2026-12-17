@@ -146,7 +146,7 @@ const shotClass = "w-[200%] max-w-none sm:w-[140%] lg:w-[52rem]";
     )
   }
 
-  <div class="mt-5 grid gap-5 md:grid-cols-3">
+  <div class:list={["mt-5 grid gap-5", others.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"]}>
     {
       others.map((p) => (
         <a

@@ -7,6 +7,7 @@ import PostCard from "../../components/PostCard.astro";
 import AuthorBox from "../../components/AuthorBox.astro";
 import Comments from "../../components/Comments.astro";
 import ImageZoom from "../../components/ImageZoom.astro";
+import TableOfContents from "../../components/TableOfContents.astro";
 import { formatDate, getPosts, postUrl, readingTime, type Post } from "../../lib/posts";
 import { youtubeThumbnail } from "../../lib/youtube";
 
@@ -21,7 +22,7 @@ interface Props {
 
 const { post } = Astro.props;
 const { title, description, date, updated, youtube, tags, cover, draft } = post.data;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
 const minutes = readingTime(post.body);
 const canonical = new URL(postUrl(post), Astro.site).href;
 
@@ -136,6 +137,8 @@ const jsonLd = {
     </header>
 
     {youtube && <YouTube id={youtube} title={title} />}
+
+    <TableOfContents headings={headings} />
 
     <div class="prose-article mt-10">
       <Content components={{ YouTube }} />

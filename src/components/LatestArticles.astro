@@ -2,6 +2,7 @@
 import SectionHeading from "./SectionHeading";
 import PostCard from "./PostCard.astro";
 import { getPosts } from "../lib/posts";
+import { BLOG_DESCRIPTION } from "../lib/site";
 
 const posts = (await getPosts()).slice(0, 3);
 ---
@@ -13,7 +14,7 @@ const posts = (await getPosts()).slice(0, 3);
         id="articles"
         eyebrow="Blog"
         title={posts.length === 1 ? "Latest article" : "Latest articles"}
-        description="Write-ups and videos on IdentityServer, the Admin UI and OAuth security."
+        description={BLOG_DESCRIPTION}
         action={{ label: "All articles", href: "/blog/" }}
       />
       {posts.length === 1 ? (

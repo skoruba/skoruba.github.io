@@ -1,3 +1,4 @@
+import { MapPin } from "lucide-react";
 import jan from "../images/jan.png";
 import Logo from "../images/logo.svg";
 
@@ -93,8 +94,12 @@ const TokenCard = ({ since }: Props) => {
           <h1 className="mt-3 text-lg font-extrabold tracking-tight text-slate-900 dark:text-white sm:mt-4 sm:text-xl">
             Jan Škoruba
           </h1>
-          <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">
-            Identity Engineer · Prague
+          <p className="mt-0.5 flex items-center justify-center gap-2.5 text-sm text-slate-500 dark:text-slate-400">
+            Identity Engineer
+            <span className="inline-flex items-center gap-1">
+              <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+              Prague
+            </span>
           </p>
         </div>
 

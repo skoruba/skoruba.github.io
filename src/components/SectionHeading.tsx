@@ -8,9 +8,11 @@ interface Props {
   description?: string;
   /** Link on the right of the heading, e.g. "All articles". */
   action?: { label: string; href: string };
+  /** "h1" when the heading is the title of the page. */
+  as?: "h1" | "h2";
 }
 
-const SectionHeading = ({ id, eyebrow, title, description, action }: Props) => (
+const SectionHeading = ({ id, eyebrow, title, description, action, as: Tag = "h2" }: Props) => (
   <div className="mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-4 sm:mb-10">
     <div className="max-w-2xl">
       {eyebrow && (
@@ -18,12 +20,14 @@ const SectionHeading = ({ id, eyebrow, title, description, action }: Props) => (
           {eyebrow}
         </p>
       )}
-      <h2
+      <Tag
         id={id}
-        className="mt-2 scroll-mt-24 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl"
+        className={`mt-2 scroll-mt-24 font-extrabold tracking-tight text-slate-900 dark:text-white ${
+          Tag === "h1" ? "text-3xl sm:text-4xl" : "text-2xl sm:text-3xl"
+        }`}
       >
         {title}
-      </h2>
+      </Tag>
       {description && (
         <p className="mt-2 text-base text-slate-600 dark:text-slate-400">{description}</p>
       )}
