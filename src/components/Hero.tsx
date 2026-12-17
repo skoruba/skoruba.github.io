@@ -75,7 +75,7 @@ const Hero = ({ stats }: Props) => {
         </div>
 
         <div
-          className="order-first mx-auto w-full min-w-0 max-w-[21rem] animate-slide-up lg:order-none"
+          className="order-first mx-auto w-full min-w-0 max-w-[15rem] animate-slide-up sm:max-w-[21rem] lg:order-none"
           style={{ animationDelay: "0.2s" }}
         >
           <TokenCard since={stats.since} />
